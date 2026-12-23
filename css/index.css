@@ -1,0 +1,147 @@
+/* ============ 主题变量 ============ */
+:root{
+  --red:#9c2b25;        /* 传统朱红 */
+  --red-dark:#7c1f1b;
+  --ink:#2b2622;        /* 墨色正文 */
+  --paper:#f7f1e6;      /* 宣纸米白 */
+  --celadon:#6f9b8f;    /* 青瓷青 */
+  --line:#e3d8c4;
+  --white:#ffffff;
+  --gold:#c9a24b;
+}
+
+/* ============ 基础重置 ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Serif SC",serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.9;
+}
+img{display:block;max-width:100%;width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* ============ 顶部导航 ============ */
+header{
+  position:sticky;top:0;z-index:50;
+  background:var(--red-dark);
+  border-bottom:2px solid var(--gold);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;letter-spacing:.1em}
+/* 纯 CSS 圆形纹样标志 */
+.logo-mark{
+  width:26px;height:26px;border-radius:50%;
+  border:3px solid var(--gold);
+  position:relative;
+}
+.logo-mark::after{
+  content:"";position:absolute;inset:5px;
+  border-radius:50%;background:var(--gold);opacity:.6;
+}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{
+  color:rgba(255,255,255,.85);font-size:15px;padding:4px 0;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+nav a:hover{color:#fff;border-color:var(--gold)}
+
+/* ============ 按钮 ============ */
+.btn{
+  display:inline-block;padding:12px 30px;font-size:15px;letter-spacing:.08em;
+  border-radius:4px;transition:.25s;
+}
+.btn-primary{background:var(--gold);color:#3a2410}
+.btn-primary:hover{background:#dbb968}
+.btn-ghost{border:1px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+/* ============ 首屏 Hero（首页） ============ */
+.hero{
+  position:relative;min-height:560px;
+  /* 【图片位置 ①】首屏背景图：1.jpg（与本 css 同目录则直接写文件名；若在上级目录写 ../1.jpg） */
+  background:url('../1.jpg') center/cover no-repeat var(--red-dark);
+  display:flex;align-items:center;
+}
+.hero-mask{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(60,18,15,.85),rgba(60,18,15,.4));
+}
+.hero-inner{position:relative;z-index:2;color:#fff}
+.hero-title{font-size:50px;font-weight:900;letter-spacing:.12em;margin-bottom:18px}
+.hero-slogan{max-width:540px;font-size:18px;color:rgba(255,255,255,.92);margin-bottom:32px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ============ 通用区块 ============ */
+.section{padding:72px 0}
+.section-alt{background:var(--white)}
+.sec-title{font-size:28px;color:var(--red-dark);margin-bottom:20px;letter-spacing:.06em}
+.sec-title::after{content:"";display:block;width:52px;height:3px;background:var(--gold);margin-top:10px}
+.sec-desc{color:#6b5f52;margin-bottom:32px}
+
+/* ============ 图片框 ============ */
+.frame{
+  background:#ece3d2;border:1px solid var(--line);overflow:hidden;
+}
+.frame img{object-fit:cover;height:100%}
+
+/* ============ 非遗总览（首页） ============ */
+.overview-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.overview-photo{aspect-ratio:4/3}
+.overview-line{margin-bottom:18px;font-size:16px}
+.label{
+  display:inline-block;min-width:64px;color:var(--red);font-weight:700;margin-right:8px;
+}
+
+/* ============ 三大卡片（首页） ============ */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;
+  color:inherit;text-decoration:none;display:block;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(124,31,27,.18)}
+.card-img{aspect-ratio:4/3;overflow:hidden}
+.card-img img{transition:transform .4s}
+.card:hover .card-img img{transform:scale(1.05)}
+.card-body{padding:20px 22px 24px}
+.card-body h3{font-size:21px;color:var(--red-dark);margin-bottom:8px;letter-spacing:.05em}
+.card-body p{font-size:14px;color:#5a5046;margin-bottom:14px}
+.card-btn{font-size:14px;color:var(--red);font-weight:700;letter-spacing:.05em}
+
+/* ============ 页脚 ============ */
+.footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;background:var(--paper)}
+.footer p{color:#5a5046;font-size:15px;letter-spacing:.05em}
+.footer-sub{margin-top:6px;color:#8a7d6c;font-size:13px}
+
+/* ============ 返回顶部 ============ */
+.to-top{
+  position:fixed;right:22px;bottom:22px;
+  width:46px;height:46px;border:0;border-radius:50%;
+  font-size:20px;line-height:1;color:#fff;
+  background:var(--red-dark);cursor:pointer;z-index:60;
+  box-shadow:0 10px 24px rgba(124,31,27,.3);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .25s,transform .25s,visibility .25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--red)}
+
+/* ============ 滚动淡入 ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.show{opacity:1;transform:none}
+
+/* ============ 响应式：小于 760px 改单列 ============ */
+@media (max-width:760px){
+  .overview-grid,.card-grid{grid-template-columns:1fr}
+  .nav{height:auto;padding:14px 0;flex-direction:column;gap:10px}
+  nav ul{gap:18px;flex-wrap:wrap;justify-content:center}
+  .hero-title{font-size:34px}
+  .hero{min-height:440px}
+}
+/* （注：内容由AI生成） */
